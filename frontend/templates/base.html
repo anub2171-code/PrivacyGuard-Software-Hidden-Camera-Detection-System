@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="{{ current_lang }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}{{ app_title }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  {% if current_user.is_authenticated %}
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar-nav">
+      <div class="sidebar-brand">PrivacyGuard</div>
+      <nav class="sidebar-nav">
+        <a href="{{ url_for('dashboard.home') }}" class="sidebar-link">{{ t.dashboard }}</a>
+        <a href="{{ url_for('scanner.scanner_hub') }}" class="sidebar-link">{{ t.click_to_scan }}</a>
+        <a href="{{ url_for('scanner.online_scan_page') }}" class="sidebar-link">{{ t.online_scan }}</a>
+        <a href="{{ url_for('scanner.offline_scan_page') }}" class="sidebar-link">{{ t.offline_scan }}</a>
+        <a href="{{ url_for('scanner.scanner_hub', mode='continuous') }}" class="sidebar-link">{{ t.continuous_scan }}</a>
+        <a href="{{ url_for('scanner.scanner_hub', mode='image_upload') }}" class="sidebar-link">{{ t.image_inspection }}</a>
+        <a href="{{ url_for('scanner.scanner_hub', mode='ai_visual') }}" class="sidebar-link">{{ t.ai_visual }}</a>
+        <a href="{{ url_for('scanner.scanner_hub', mode='lens_reflection') }}" class="sidebar-link">{{ t.lens_reflection }}</a>
+        <a href="{{ url_for('scanner.scanner_hub', mode='infrared') }}" class="sidebar-link">{{ t.infrared_inspection }}</a>
+        <a href="{{ url_for('chatbot.chatbot_page') }}" class="sidebar-link">{{ t.ai_chatbot }}</a>
+        <a href="{{ url_for('dashboard.history') }}" class="sidebar-link">{{ t.scan_history }}</a>
+        <a href="{{ url_for('reports.list_reports') }}" class="sidebar-link">{{ t.pdf_reports }}</a>
+        <a href="{{ url_for('dashboard.settings') }}" class="sidebar-link">{{ t.user_account }} &amp; {{ t.settings }}</a>
+        <a href="{{ url_for('dashboard.help_page') }}" class="sidebar-link">{{ t.help }}</a>
+        <a href="{{ url_for('auth.logout') }}" class="sidebar-link">{{ t.logout }}</a>
+      </nav>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <button type="button" class="btn btn-outline mobile-menu-btn" onclick="document.getElementById('sidebar-nav').classList.toggle('open')">Menu</button>
+          <strong>{{ current_user.full_name }}</strong>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div id="global-mode-indicator" class="mode-indicator online">
+            <span id="global-mode-text">{{ t.mode_online }}</span>
+          </div>
+
+          <select id="quick-language-select" class="form-control" style="width:auto; padding:5px 10px;">
+            {% for code, label in supported_languages.items() %}
+            <option value="{{ code }}" {% if code == current_lang %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+
+          <a href="{{ url_for('scanner.scanner_hub') }}" class="btn btn-primary">{{ t.click_to_scan }}</a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, msg in messages %}
+              <div class="alert alert-{{ category }}">{{ msg }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+  {% else %}
+    <div class="auth-shell">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div style="width:100%; max-width:460px;">
+          {% for category, msg in messages %}
+            <div class="alert alert-{{ category }}">{{ msg }}</div>
+          {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% block auth_content %}{% endblock %}
+    </div>
+  {% endif %}
+
+  <script src="{{ url_for('static', filename='js/connectivity.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

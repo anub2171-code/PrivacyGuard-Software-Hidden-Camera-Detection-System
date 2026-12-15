@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Welcome — PrivacyGuard{% endblock %}
+{% block auth_content %}
+<div class="welcome-hero">
+  <h1 style="margin-top:0; font-size:2rem;">{{ t.app_name }}</h1>
+  <h2 style="font-weight:500; color:#334155;">{{ t.welcome_title }}</h2>
+  <p style="color:#475569; max-width:680px;">{{ t.welcome_subtitle }}</p>
+
+  <div class="grid-2" style="margin:24px 0;">
+    <div class="card" style="margin-bottom:0;">
+      <h3>Visual &amp; Optical Inspection</h3>
+      <p>Continuous scanning, multi-photo analysis, pinhole lens detection, specular reflection assistance, infrared LED checks, and dark-room enhancement.</p>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <h3>Online Network &amp; Offline Support</h3>
+      <p>Automatic Online/Offline switching, local Wi-Fi camera port &amp; MAC vendor analysis, AI Chatbot assistance, and downloadable PDF reports.</p>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:12px; flex-wrap:wrap;">
+    <a href="{{ url_for('auth.register') }}" class="btn btn-primary">{{ t.register }}</a>
+    <a href="{{ url_for('auth.login') }}" class="btn btn-outline">{{ t.login }}</a>
+  </div>
+</div>
+{% endblock %}

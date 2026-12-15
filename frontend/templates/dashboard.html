@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}{{ t.dashboard }} — PrivacyGuard{% endblock %}
+{% block content %}
+<div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+  <div>
+    <h1 style="margin:0 0 4px;">Welcome, {{ current_user.full_name }}</h1>
+    <p class="stat-label" style="margin:0;">Ready to inspect hotel rooms, changing rooms, washrooms, or bedrooms.</p>
+  </div>
+  <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <a href="{{ url_for('scanner.scanner_hub') }}" class="btn btn-primary">{{ t.quick_scan }}</a>
+    <a href="{{ url_for('chatbot.chatbot_page') }}" class="btn btn-outline">{{ t.ai_chatbot }}</a>
+  </div>
+</div>
+
+<div class="grid-4">
+  <div class="card" style="margin-bottom:0;">
+    <div class="stat-label">{{ t.total_scans }}</div>
+    <div class="stat-value">{{ total_scans }}</div>
+  </div>
+  <div class="card" style="margin-bottom:0;">
+    <div class="stat-label">{{ t.suspicious_detected }}</div>
+    <div class="stat-value" style="color:{% if suspicious_total > 0 %}#b91c1c{% else %}#15803d{% endif %};">{{ suspicious_total }}</div>
+  </div>
+  <div class="card" style="margin-bottom:0;">
+    <div class="stat-label">{{ t.last_scan }}</div>
+    <div style="font-weight:600; margin-top:8px;">
+      {% if last_scan %}
+        {{ last_scan.scan_type }} ({{ last_scan.created_at.strftime('%Y-%m-%d %H:%M') }})
+      {% else %}
+        No scans completed yet
+      {% endif %}
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:0;">
+    <div class="stat-label">{{ t.current_mode }}</div>
+    <div style="font-weight:600; margin-top:8px;">Auto (Online / Offline Switching Active)</div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h3>Inspection Tools</h3>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px;">
+      <a href="{{ url_for('scanner.scanner_hub', mode='continuous') }}" class="btn btn-outline">{{ t.continuous_scan }}</a>
+      <a href="{{ url_for('scanner.scanner_hub', mode='image_upload') }}" class="btn btn-outline">{{ t.image_inspection }}</a>
+      <a href="{{ url_for('scanner.scanner_hub', mode='lens_reflection') }}" class="btn btn-outline">{{ t.lens_reflection }}</a>
+      <a href="{{ url_for('scanner.scanner_hub', mode='infrared') }}" class="btn btn-outline">{{ t.infrared_inspection }}</a>
+      <a href="{{ url_for('scanner.online_scan_page') }}" class="btn btn-outline">{{ t.online_scan }}</a>
+      <a href="{{ url_for('scanner.offline_scan_page') }}" class="btn btn-outline">{{ t.offline_scan }}</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>{{ t.recent_history }}</h3>
+    {% if recent_scans %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Suspicious</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in recent_scans %}
+          <tr>
+            <td>{{ s.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ s.scan_type }}</td>
+            <td>{{ s.suspicious_count }}</td>
+            <td><a href="{{ url_for('dashboard.scan_detail', scan_id=s.id) }}">View</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      <p class="stat-label">No scan history yet. Click <strong>Quick Scan</strong> to start your first inspection.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

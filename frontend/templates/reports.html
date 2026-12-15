@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ t.pdf_reports }} — PrivacyGuard{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-top:0;">{{ t.pdf_reports }}</h2>
+  <p class="stat-label">Generate and download ReportLab PDF documentation for any of your completed scans.</p>
+
+  {% if scans %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Scan Code</th>
+          <th>Date</th>
+          <th>Type</th>
+          <th>Safety Status</th>
+          <th>Download</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in scans %}
+        <tr>
+          <td><code>{{ s.scan_code }}</code></td>
+          <td>{{ s.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+          <td>{{ s.scan_type }}</td>
+          <td>{{ s.final_safety_status }}</td>
+          <td><a href="{{ url_for('reports.download_scan_report', scan_id=s.id) }}" class="btn btn-primary" style="padding:5px 10px; font-size:0.84rem;">{{ t.download_pdf }}</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="stat-label">Complete a scan first to generate a PDF report.</p>
+  {% endif %}
+</div>
+{% endblock %}

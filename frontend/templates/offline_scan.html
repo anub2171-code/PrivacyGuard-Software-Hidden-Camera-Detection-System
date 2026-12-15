@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ t.offline_scan }} — PrivacyGuard{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-top:0;">{{ t.offline_scan }}</h2>
+  <p>Offline Mode lets you inspect rooms without Wi-Fi or mobile data using your device camera, flashlight, local OpenCV/client pixel analysis, lens reflection checks, and infrared inspection.</p>
+  <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+    <a href="{{ url_for('scanner.scanner_hub', mode='offline_scan') }}" class="btn btn-primary">Open Offline Camera Scanner</a>
+    <a href="{{ url_for('scanner.scanner_hub', mode='lens_reflection') }}" class="btn btn-outline">Offline Lens Reflection</a>
+    <a href="{{ url_for('scanner.scanner_hub', mode='infrared') }}" class="btn btn-outline">Offline Infrared Inspection</a>
+  </div>
+</div>
+{% endblock %}

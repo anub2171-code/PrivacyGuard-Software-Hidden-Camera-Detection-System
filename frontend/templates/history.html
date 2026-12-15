@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ t.scan_history }} — PrivacyGuard{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-top:0;">{{ t.scan_history }}</h2>
+  {% if scans %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Scan ID</th>
+          <th>Date &amp; Time</th>
+          <th>Scan Type</th>
+          <th>Mode</th>
+          <th>Location</th>
+          <th>Suspicious</th>
+          <th>Safety Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in scans %}
+        <tr>
+          <td><code>{{ s.scan_code }}</code></td>
+          <td>{{ s.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+          <td>{{ s.scan_type }}</td>
+          <td>{{ s.scanning_mode }}</td>
+          <td>{{ s.location_label or '—' }}</td>
+          <td>{{ s.suspicious_count }}</td>
+          <td>{{ s.final_safety_status }}</td>
+          <td style="white-space:nowrap;">
+            <a href="{{ url_for('dashboard.scan_detail', scan_id=s.id) }}" class="btn btn-outline" style="padding:4px 8px; font-size:0.82rem;">Details</a>
+            <a href="{{ url_for('reports.download_scan_report', scan_id=s.id) }}" class="btn btn-primary" style="padding:4px 8px; font-size:0.82rem;">PDF</a>
+            <form method="POST" action="{{ url_for('dashboard.delete_scan', scan_id=s.id) }}" style="display:inline;">
+              <button type="submit" class="btn btn-danger" style="padding:4px 8px; font-size:0.82rem;">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="stat-label">No scan history recorded yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

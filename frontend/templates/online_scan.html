@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ t.online_scan }} — PrivacyGuard{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-top:0;">{{ t.online_scan }}</h2>
+  <p class="stat-label">Inspect local Wi-Fi network neighbors, ARP table, IP &amp; MAC addresses, device manufacturers, and open camera streaming ports (RTSP 554, ONVIF 3702, HTTP).</p>
+
+  <div class="grid-2" style="align-items:end;">
+    <div class="form-group" style="margin-bottom:0;">
+      <label for="network-location-input">Location Label (Optional)</label>
+      <input type="text" id="network-location-input" class="form-control" placeholder="e.g., Guest Apartment Wi-Fi" />
+    </div>
+    <div>
+      <button type="button" id="btn-run-network-scan" class="btn btn-primary">Scan Network Now</button>
+    </div>
+  </div>
+</div>
+
+<div id="network-scan-output"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/online_scan.js') }}"></script>
+{% endblock %}

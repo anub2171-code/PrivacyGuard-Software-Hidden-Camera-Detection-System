@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ t.help }} — PrivacyGuard{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-top:0;">How to Use PrivacyGuard</h2>
+  <ol style="line-height:1.8;">
+    <li><strong>Visual Inspection (Continuous &amp; Photo):</strong> Slowly pan your smartphone camera across smoke detectors, wall clocks, mirrors, power outlets, air vents, and bedside electronics.</li>
+    <li><strong>Lens Reflection Assistance:</strong> Turn on the Flashlight and hold the phone slightly angled toward suspicious pinholes or objects. Coated glass lenses produce sharp circular specular glints.</li>
+    <li><strong>Infrared (IR) Inspection:</strong> Turn off room lights and enable Infrared Inspection. Night-vision hidden cameras emit 850nm/940nm IR light visible as violet/purple hotspots on camera sensors.</li>
+    <li><strong>Online Network Scanning:</strong> Connect to the room Wi-Fi and run Online Scanning to check connected hosts for open RTSP video streaming ports (554/8554), ONVIF ports, and camera manufacturer MAC addresses.</li>
+    <li><strong>If Warning Appears:</strong> Do not tamper with suspected hardware. Document the location, cover the lens safely, leave the space, and contact property security or local authorities.</li>
+  </ol>
+</div>
+{% endblock %}

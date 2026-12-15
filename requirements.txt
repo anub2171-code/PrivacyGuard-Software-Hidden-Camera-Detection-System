@@ -1,0 +1,38 @@
+# ==============================================================================
+# PrivacyGuard - Python Dependencies
+# ==============================================================================
+# Install with: pip install -r requirements.txt
+
+Flask==3.1.0
+Flask-Login==0.6.3
+Flask-SQLAlchemy==3.1.1
+Flask-WTF==1.2.2
+SQLAlchemy==2.0.36
+PyMySQL==1.1.1
+cryptography==44.0.0
+Werkzeug==3.1.3
+python-dotenv==1.0.1
+
+# Computer Vision & Image Processing
+opencv-python-headless==4.10.0.84
+numpy==2.1.3
+Pillow==11.0.0
+
+# Optional Deep Learning / Object Detection (uncomment based on hardware)
+# ultralytics==8.3.0
+# tensorflow==2.18.0
+# torch==2.5.1
+
+# Network Inspection
+# netifaces requires MSVC C++ build tools on Windows and is not imported by the code
+# netifaces==0.11.0
+scapy==2.6.1
+
+# PDF Report Generation
+reportlab==4.2.5
+
+# Gemini AI Chatbot & Vision Assistance
+google-genai==1.5.0
+
+# Testing
+pytest==8.3.4

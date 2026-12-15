@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}{{ t.settings }} — PrivacyGuard{% endblock %}
+{% block content %}
+<div class="grid-2">
+  <div class="card">
+    <h3>{{ t.language }} &amp; Scanner Preferences</h3>
+    <form method="POST" action="{{ url_for('dashboard.settings') }}">
+      <div class="form-group">
+        <label for="preferred_language">Preferred Language</label>
+        <select id="preferred_language" name="preferred_language" class="form-control">
+          {% for code, label in languages.items() %}
+            <option value="{{ code }}" {% if code == current_user.preferred_language %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="default_mode">Default Scanning Mode</label>
+        <select id="default_mode" name="default_mode" class="form-control">
+          <option value="auto" {% if prefs.default_mode == 'auto' %}selected{% endif %}>Automatic Online/Offline Switching</option>
+          <option value="online" {% if prefs.default_mode == 'online' %}selected{% endif %}>Online Mode</option>
+          <option value="offline" {% if prefs.default_mode == 'offline' %}selected{% endif %}>Offline Mode</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="sensitivity_level">Detection Sensitivity</label>
+        <select id="sensitivity_level" name="sensitivity_level" class="form-control">
+          <option value="standard" {% if prefs.sensitivity_level == 'standard' %}selected{% endif %}>Standard</option>
+          <option value="high" {% if prefs.sensitivity_level == 'high' %}selected{% endif %}>High Sensitivity</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label><input type="checkbox" name="low_light_enhancement" {% if prefs.low_light_enhancement %}checked{% endif %} /> Automatic Low-Light CLAHE Enhancement</label>
+      </div>
+      <div class="form-group">
+        <label><input type="checkbox" name="auto_flashlight" {% if prefs.auto_flashlight %}checked{% endif %} /> Recommend Flashlight in Dark Rooms</label>
+      </div>
+      <button type="submit" class="btn btn-primary">{{ t.save_changes }}</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3>{{ t.user_account }} Profile</h3>
+    <form method="POST" action="{{ url_for('auth.update_profile') }}">
+      <div class="form-group">
+        <label for="full_name">Full Name</label>
+        <input type="text" id="full_name" name="full_name" class="form-control" value="{{ current_user.full_name }}" required />
+      </div>
+      <div class="form-group">
+        <label>Email Address (Read-Only)</label>
+        <input type="email" class="form-control" value="{{ current_user.email }}" disabled />
+      </div>
+      <div class="form-group">
+        <label for="mobile_number">Mobile Number</label>
+        <input type="tel" id="mobile_number" name="mobile_number" class="form-control" value="{{ current_user.mobile_number }}" required />
+      </div>
+      <button type="submit" class="btn btn-primary">Update Profile</button>
+    </form>
+
+    <hr style="margin:20px 0; border:none; border-top:1px solid #e2e8f0;" />
+
+    <h3>Change Password</h3>
+    <form method="POST" action="{{ url_for('auth.change_password') }}">
+      <div class="form-group">
+        <label for="current_password">Current Password</label>
+        <input type="password" id="current_password" name="current_password" class="form-control" required />
+      </div>
+      <div class="form-group">
+        <label for="new_password">New Password</label>
+        <input type="password" id="new_password" name="new_password" class="form-control" required minlength="8" />
+      </div>
+      <div class="form-group">
+        <label for="confirm_password">Confirm New Password</label>
+        <input type="password" id="confirm_password" name="confirm_password" class="form-control" required minlength="8" />
+      </div>
+      <button type="submit" class="btn btn-secondary">Change Password</button>
+    </form>
+
+    <hr style="margin:20px 0; border:none; border-top:1px solid #e2e8f0;" />
+
+    <h3 style="color:#b91c1c;">Delete Account &amp; Data</h3>
+    <form method="POST" action="{{ url_for('auth.delete_account') }}">
+      <div class="form-group">
+        <label for="confirm_delete_password">Confirm Password to Permanently Delete Account</label>
+        <input type="password" id="confirm_delete_password" name="confirm_delete_password" class="form-control" required />
+      </div>
+      <button type="submit" class="btn btn-danger">Permanently Delete My Account</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

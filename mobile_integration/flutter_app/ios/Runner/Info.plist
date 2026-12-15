@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDisplayName</key>
+  <string>PrivacyGuard</string>
+  <key>NSCameraUsageDescription</key>
+  <string>PrivacyGuard uses the camera to inspect rooms for hidden camera lenses and infrared emitters.</string>
+  <key>NSPhotoLibraryUsageDescription</key>
+  <string>PrivacyGuard accesses selected photos to inspect them for suspicious camera indicators.</string>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>PrivacyGuard inspects local Wi-Fi devices to identify potential wireless IP cameras.</string>
+</dict>
+</plist>

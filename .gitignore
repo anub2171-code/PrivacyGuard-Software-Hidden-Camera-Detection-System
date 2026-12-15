@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# Environment & Secrets
+.env
+*.db
+*.sqlite3
+
+# User Uploads & Generated PDFs
+uploaded_files/*
+!uploaded_files/.gitkeep
+pdf_reports/generated/*
+!pdf_reports/generated/.gitkeep
+
+# Flutter / Mobile Build Artifacts
+mobile_integration/flutter_app/build/
+mobile_integration/flutter_app/.dart_tool/
+mobile_integration/flutter_app/.flutter-plugins*
+
+# IDE
+.vscode/
+.idea/
+.DS_Store

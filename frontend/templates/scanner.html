@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Scanner — PrivacyGuard{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-top:0;">Hidden Camera Scanner</h2>
+  <p class="stat-label">Select an inspection method, adjust lighting/flashlight controls, and run Continuous Scanning or Image Upload Inspection.</p>
+
+  <div class="grid-4" style="margin-bottom:14px;">
+    <div class="form-group">
+      <label for="inspection-mode-select">Inspection Method</label>
+      <select id="inspection-mode-select" class="form-control">
+        <option value="continuous" {% if initial_mode == 'continuous' %}selected{% endif %}>Continuous Scanning</option>
+        <option value="image_upload" {% if initial_mode == 'image_upload' %}selected{% endif %}>Image Upload Inspection</option>
+        <option value="ai_visual" {% if initial_mode == 'ai_visual' %}selected{% endif %}>AI-Assisted Visual Inspection</option>
+        <option value="lens_reflection" {% if initial_mode == 'lens_reflection' %}selected{% endif %}>Lens Reflection Assistance</option>
+        <option value="infrared" {% if initial_mode == 'infrared' %}selected{% endif %}>Infrared (IR) Inspection</option>
+        <option value="offline_scan" {% if initial_mode == 'offline_scan' %}selected{% endif %}>Offline Local Inspection</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="lighting-select">Room Lighting Condition</label>
+      <select id="lighting-select" class="form-control">
+        <option value="normal">Normal Illumination</option>
+        <option value="bright">Brightly Illuminated</option>
+        <option value="low_light">Low-Light Room</option>
+        <option value="dark">Completely Dark Room</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="scan-location-input">Location Label (Optional)</label>
+      <input type="text" id="scan-location-input" class="form-control" placeholder="e.g., Hotel Room 402" />
+    </div>
+
+    <div class="form-group" style="display:flex; align-items:flex-end;">
+      <label style="font-weight:500;">
+        <input type="checkbox" id="use-ai-checkbox" /> Enable Online Gemini Vision Assist
+      </label>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div class="scanner-stage">
+        <video id="scanner-video" playsinline muted></video>
+        <canvas id="scanner-overlay" class="overlay-canvas"></canvas>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+        <button type="button" id="btn-start-scan" class="btn btn-primary">{{ t.start_scan }}</button>
+        <button type="button" id="btn-pause-scan" class="btn btn-secondary" disabled>{{ t.pause_scan }}</button>
+        <button type="button" id="btn-stop-scan" class="btn btn-danger" disabled>{{ t.stop_scan }}</button>
+        <button type="button" id="btn-toggle-torch" class="btn btn-outline">{{ t.flashlight_off }}</button>
+        <button type="button" id="btn-capture-frame" class="btn btn-success">{{ t.capture_photo }}</button>
+      </div>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="form-group">
+          <label for="brightness-range">Dark-Room Brightness</label>
+          <input type="range" id="brightness-range" min="0.6" max="2.2" step="0.1" value="1.0" style="width:100%;" />
+        </div>
+        <div class="form-group">
+          <label for="contrast-range">Contrast Enhancement</label>
+          <input type="range" id="contrast-range" min="0.7" max="2.4" step="0.1" value="1.0" style="width:100%;" />
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3>Live Inspection Feed</h3>
+      <ul id="live-detections-list" style="padding-left:18px;">
+        <li class="stat-label">Click Start Scan to activate camera and inspect surroundings.</li>
+      </ul>
+      <div id="scanner-final-status" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>{{ t.image_inspection }} (Multi-Photo Upload &amp; Captured Photos)</h3>
+  <form id="image-inspection-form">
+    <div class="form-group">
+      <label for="multi-image-input">Select one or multiple photographs from gallery/device</label>
+      <input type="file" id="multi-image-input" name="images" accept="image/*" multiple class="form-control" />
+    </div>
+    <p id="captured-queue-info" class="stat-label">0 captured camera photo(s) queued for inspection.</p>
+    <button type="submit" class="btn btn-primary">{{ t.inspect_photos }}</button>
+  </form>
+  <div id="image-inspection-results" style="margin-top:16px;"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
+{% endblock %}

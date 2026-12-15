@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Scan {{ scan.scan_code }} — PrivacyGuard{% endblock %}
+{% block content %}
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+    <div>
+      <h2 style="margin:0;">Scan Report: {{ scan.scan_code }}</h2>
+      <p class="stat-label" style="margin:4px 0 0;">{{ scan.created_at.strftime('%Y-%m-%d %H:%M:%S UTC') }} · {{ scan.scan_type }} ({{ scan.scanning_mode }})</p>
+    </div>
+    <a href="{{ url_for('reports.download_scan_report', scan_id=scan.id) }}" class="btn btn-primary">{{ t.download_pdf }}</a>
+  </div>
+
+  <div class="safety-banner {% if 'WARNING' in scan.final_safety_status %}unsafe{% else %}safe{% endif %}">
+    {{ scan.final_safety_status }}
+  </div>
+
+  <p style="margin-top:14px;"><strong>Location:</strong> {{ scan.location_label or 'Not specified' }} · <strong>Lighting:</strong> {{ scan.lighting_condition }}</p>
+  <p>{{ scan.inspection_summary }}</p>
+</div>
+
+{% if scan.findings %}
+<div class="card">
+  <h3>Visual Inspection Findings</h3>
+  <div class="grid-2">
+    {% for f in scan.findings %}
+    <div class="card" style="margin-bottom:0;">
+      <strong>{{ f.object_label }}</strong> ({{ "%.1f"|format(f.confidence) }}% · {{ f.detection_method }})
+      <p>{{ f.details }}</p>
+      {% if f.annotated_filename %}
+      <img src="{{ url_for('dashboard.serve_private_upload', filename=f.annotated_filename) }}" alt="Annotated finding" style="width:100%; border-radius:8px;" />
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+{% if scan.network_devices %}
+<div class="card table-wrap">
+  <h3>Network Devices</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>IP</th>
+        <th>MAC</th>
+        <th>Manufacturer</th>
+        <th>Status</th>
+        <th>Assessment</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for d in scan.network_devices %}
+      <tr>
+        <td>{{ d.device_name }}</td>
+        <td><code>{{ d.ip_address }}</code></td>
+        <td><code>{{ d.mac_address or 'N/A' }}</code></td>
+        <td>{{ d.manufacturer }}</td>
+        <td>{% if d.is_suspicious %}SUSPICIOUS{% else %}Normal{% endif %}</td>
+        <td>{{ d.suspicion_reason }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

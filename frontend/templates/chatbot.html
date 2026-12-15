@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ t.ai_chatbot }} — PrivacyGuard{% endblock %}
+{% block content %}
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+    <div>
+      <h2 style="margin:0;">PrivacyGuard AI Assistant</h2>
+      <p class="stat-label" style="margin:0;">Ask questions about hidden cameras, inspection techniques, or scan results.</p>
+    </div>
+    <button type="button" id="btn-clear-chat" class="btn btn-outline">Clear Chat History</button>
+  </div>
+
+  <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+    {% for q in suggested_questions %}
+      <button type="button" class="btn btn-secondary suggested-q-btn" data-question="{{ q }}" style="font-size:0.82rem; padding:6px 10px;">{{ q }}</button>
+    {% endfor %}
+  </div>
+
+  <div id="chat-history-box" class="chat-box">
+    {% for m in messages %}
+      <div class="chat-msg {{ m.role }}">{{ m.message }}</div>
+    {% endfor %}
+  </div>
+
+  <form id="chatbot-form" style="display:flex; gap:10px;">
+    <input type="text" id="chatbot-input" class="form-control" placeholder="{{ t.ask_chatbot }}" required />
+    <button type="submit" class="btn btn-primary">{{ t.send }}</button>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+{% endblock %}
